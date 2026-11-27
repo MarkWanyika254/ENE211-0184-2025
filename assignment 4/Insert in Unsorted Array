@@ -1,4 +1,5 @@
 
+
 #include <stdio.h>
 
 int main()
@@ -6,10 +7,10 @@ int main()
     int arr[100];
     int n, i, pos, value;
 
-    printf("Input the number of elements: ");
+    printf("Input the size of array: ");
     scanf("%d", &n);
 
-    printf("Input %d elements:\n", n);
+    printf("Input %d elements in the array:\n", n);
 
     for(i = 0; i < n; i++)
     {
@@ -17,27 +18,35 @@ int main()
         scanf("%d", &arr[i]);
     }
 
-    printf("Enter the value to insert: ");
+    printf("The current list of the array: ");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\nInput the value to be inserted: ");
     scanf("%d", &value);
 
-    printf("Enter the position to insert (0 to %d): ", n);
+    printf("Input the Position, where the value to be inserted: ");
     scanf("%d", &pos);
 
-    if(pos < 0 || pos > n || n >= 100)
+    if(pos < 1 || pos > n + 1 || n >= 100)
     {
-        printf("Invalid position or array is full!");
+        printf("Invalid position!");
     }
     else
     {
-        for(i = n; i > pos; i--)
+        for(i = n; i >= pos; i--)
         {
             arr[i] = arr[i - 1];
         }
 
-        arr[pos] = value;
+        arr[pos - 1] = value;
+
         n++;
 
-        printf("Array after insertion: ");
+        printf("After Insert the element the new list is: ");
 
         for(i = 0; i < n; i++)
         {
